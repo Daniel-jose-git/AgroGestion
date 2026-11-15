@@ -1,0 +1,493 @@
+
+:root {
+    --verde-oscuro: #06452f;
+    --verde-sidebar: #073e2c;
+    --verde: #16804b;
+    --verde-claro: #e4f5e9;
+    --fondo: #f3f6f4;
+    --texto: #18352a;
+    --texto-suave: #738078;
+    --borde: #e7ece8;
+    --blanco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--texto);
+    background: var(--fondo);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* MENÚ LATERAL */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    padding: 28px 18px;
+    color: white;
+    background: linear-gradient(180deg, #06432e, #032f21);
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.sidebar h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.sidebar p {
+    color: #c9e2d4;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 7px 0;
+    padding: 15px 14px;
+    border-radius: 10px;
+    transition: background .2s;
+}
+
+.sidebar a:hover,
+.sidebar a.activo {
+    background: #216344;
+}
+
+.sidebar .marca {
+    margin-bottom: 42px;
+}
+
+.sidebar .subtitulo-menu {
+    margin: 0 12px 12px;
+    color: #b7d4c3;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+main,
+.contenido,
+.main-content {
+    margin-left: 260px;
+    padding: 28px;
+    min-width: 0;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* BIENVENIDA */
+
+.hero-ganadero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 245px;
+    margin: 18px 0 26px;
+    padding: 35px;
+    overflow: hidden;
+    border-radius: 20px;
+    color: white;
+    background:
+    linear-gradient(90deg, rgba(3, 55, 36, .85), rgba(5, 77, 46, .12)),
+    url("/static/ganado.png") center 55% / cover no-repeat;
+}
+
+.hero-contenido {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.etiqueta-hero {
+    color: #c9f2a9;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.hero-ganadero h1 {
+    margin: 18px 0 12px;
+    font-size: clamp(28px, 3vw, 43px);
+    line-height: 1.15;
+}
+
+.hero-ganadero p {
+    max-width: 570px;
+    color: #edf7ef;
+    line-height: 1.7;
+}
+
+.boton-principal {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px 19px;
+    border-radius: 30px;
+    color: white;
+    background: #087747;
+    font-weight: 700;
+}
+
+.boton-principal:hover {
+    background: #09623c;
+}
+
+.boton-principal span {
+    font-size: 22px;
+}
+
+/* TARJETAS DE ESTADÍSTICAS */
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.tarjeta-estadistica {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 20px 16px;
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 4px 15px rgba(25, 60, 40, .04);
+}
+
+.icono-estadistica {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    background: #e4f5e9;
+    font-size: 25px;
+}
+
+.tarjeta-azul .icono-estadistica {
+    background: #e2f1ff;
+}
+
+.tarjeta-naranja .icono-estadistica {
+    background: #fff0dd;
+}
+
+.tarjeta-morada .icono-estadistica {
+    background: #eee8ff;
+}
+
+.tarjeta-estadistica p {
+    margin: 0 0 6px;
+    color: #596a60;
+    font-size: 13px;
+}
+
+.tarjeta-estadistica h2 {
+    margin: 0 0 5px;
+    color: #133a28;
+    font-size: 29px;
+}
+
+.tarjeta-estadistica span {
+    color: var(--verde);
+    font-size: 11px;
+}
+
+/* PANELES INFERIORES */
+
+.paneles-inferiores {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.panel {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 4px 15px rgba(25, 60, 40, .035);
+}
+
+.encabezado-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.encabezado-panel h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.encabezado-panel p {
+    margin: 7px 0 0;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.enlace-verde {
+    color: var(--verde);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* TABLA DE ANIMALES */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-animales {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.tabla-animales th {
+    padding: 13px 10px;
+    color: #65766c;
+    background: #f6f8f6;
+    text-align: left;
+    font-size: 11px;
+}
+
+.tabla-animales td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.estado-activo {
+    padding: 5px 9px;
+    border-radius: 7px;
+    color: #147441;
+    background: #e2f6e8;
+    font-size: 11px;
+}
+
+.nota-panel {
+    margin-top: 16px;
+    color: #839087;
+    font-size: 11px;
+}
+
+/* ACCESOS RÁPIDOS */
+
+.acceso-rapido {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.acceso-rapido:last-child {
+    border-bottom: none;
+}
+
+.acceso-icono {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #e3f5e8;
+    font-size: 21px;
+}
+
+.acceso-icono.azul {
+    background: #e2f1ff;
+}
+
+.acceso-icono.naranja {
+    background: #fff0dd;
+}
+
+.acceso-rapido strong,
+.acceso-rapido small {
+    display: block;
+}
+
+.acceso-rapido strong {
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.acceso-rapido small {
+    color: var(--texto-suave);
+    font-size: 11px;
+}
+
+.flecha {
+    margin-left: auto;
+    color: var(--verde);
+    font-size: 24px;
+}
+
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+
+@media (max-width: 1200px) {
+    .estadisticas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .paneles-inferiores {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        padding: 18px;
+    }
+
+    .sidebar .marca {
+        margin-bottom: 18px;
+    }
+
+    main,
+    .contenido,
+    .main-content {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .hero-ganadero {
+        padding: 25px;
+    }
+
+    .estadisticas {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}
+
+
+
+/* Decoración ganadera en la parte inferior del menú */
+.sidebar {
+    isolation: isolate;
+    overflow-x: hidden;
+}
+
+.sidebar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 250px;
+    background:
+        linear-gradient(
+            to bottom,
+            #06432e 0%,
+            rgba(6, 67, 46, 0.55) 35%,
+            rgba(3, 47, 33, 0.15) 100%
+        ),
+        url("/static/ganado.png") 78% center / auto 100% no-repeat;
+    opacity: 0.65;
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+
+/* Tarjetas de estadísticas: colores pastel */
+.estadisticas .tarjeta-estadistica {
+    border: 1px solid transparent;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(25, 60, 40, 0.04);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Primera tarjeta: verde suave */
+.estadisticas .tarjeta-estadistica:nth-child(1) {
+    background: #E7F5E9;
+    border-color: #D4EAD8;
+}
+
+/* Segunda tarjeta: azul suave */
+.estadisticas .tarjeta-estadistica:nth-child(2) {
+    background: #E8F3FF;
+    border-color: #D5E7FA;
+}
+
+/* Tercera tarjeta: rosado suave */
+.estadisticas .tarjeta-estadistica:nth-child(3) {
+    background: #FFF0F0;
+    border-color: #F5DCDC;
+}
+
+/* Cuarta tarjeta: morado suave */
+.estadisticas .tarjeta-estadistica:nth-child(4) {
+    background: #F1ECFF;
+    border-color: #E1D7FA;
+}
+
+/* Efecto al pasar el puntero */
+.estadisticas .tarjeta-estadistica:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(22, 60, 40, 0.13);
+    border-color: rgba(22, 128, 75, 0.22);
+}
+
+/* Los iconos conservan su fondo suave */
+.estadisticas .icono-estadistica {
+    transition: transform 0.25s ease;
+}
+
+.estadisticas .tarjeta-estadistica:hover .icono-estadistica {
+    transform: scale(1.08);
+}
+
+/* Accesibilidad: respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    .estadisticas .tarjeta-estadistica,
+    .estadisticas .icono-estadistica {
+        transition: none;
+    }
+
+    .estadisticas .tarjeta-estadistica:hover {
+        transform: none;
+    }
+}

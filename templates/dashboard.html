@@ -1,0 +1,140 @@
+
+{% extends "base.html" %}
+
+{% block title %}Inicio | AgroGestión{% endblock %}
+
+{% block content %}
+
+<section class="hero-ganadero">
+    <div class="hero-contenido">
+        <span class="etiqueta-hero">GESTIÓN GANADERA INTELIGENTE</span>
+        <h1>¡Bienvenida a AgroGestión!</h1>
+        <p>
+            Administra tu ganado, controla sus vacunas y registra
+            los nacimientos desde un solo lugar.
+        </p>
+        <a href="#" class="boton-principal">
+            <span>+</span> Registrar nuevo animal
+        </a>
+    </div>
+</section>
+
+<section class="estadisticas">
+
+    <article class="tarjeta-estadistica tarjeta-verde">
+        <div class="icono-estadistica">🐄</div>
+        <div>
+            <p>Total de animales</p>
+            <h2>1</h2>
+            <span>Animales registrados</span>
+        </div>
+    </article>
+
+    <article class="tarjeta-estadistica tarjeta-azul">
+        <div class="icono-estadistica">💉</div>
+        <div>
+            <p>Vacunaciones</p>
+            <h2>0</h2>
+            <span>Registros de vacunas</span>
+        </div>
+    </article>
+
+    <article class="tarjeta-estadistica tarjeta-naranja">
+        <div class="icono-estadistica">🐮</div>
+        <div>
+            <p>Nacimientos</p>
+            <h2>0</h2>
+            <span>Crías registradas</span>
+        </div>
+    </article>
+
+    <article class="tarjeta-estadistica tarjeta-morada">
+        <div class="icono-estadistica">📅</div>
+        <div>
+            <p>Próximas vacunas</p>
+            <h2>0</h2>
+            <span>Vacunas pendientes</span>
+        </div>
+    </article>
+
+</section>
+
+<section class="paneles-inferiores">
+
+    <article class="panel registros-panel">
+        <div class="encabezado-panel">
+            <div>
+                <h2>Últimos registros</h2>
+                <p>Consulta los animales de tu finca.</p>
+            </div>
+            <a href="#" class="enlace-verde">Ver todos</a>
+        </div>
+
+        <div class="tabla-contenedor">
+            <table class="tabla-animales">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Sexo</th>
+                        <th>Raza</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>BOV-001</td>
+                        <td>Lucera</td>
+                        <td>Hembra</td>
+                        <td>Cebú</td>
+                        <td><span class="estado-activo">Activo</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="nota-panel">
+            Este es el registro de prueba que creamos anteriormente.
+        </div>
+    </article>
+
+    <article class="panel panel-lateral">
+        <div class="encabezado-panel">
+            <div>
+                <h2>Gestión de la finca</h2>
+                <p>Accesos rápidos a tus actividades.</p>
+            </div>
+        </div>
+
+        <a href="#" class="acceso-rapido">
+            <span class="acceso-icono">🐄</span>
+            <span>
+                <strong>Administrar ganado</strong>
+                <small>Consultar y registrar animales</small>
+            </span>
+            <span class="flecha">›</span>
+        </a>
+
+        <a href="#" class="acceso-rapido">
+            <span class="acceso-icono azul">💉</span>
+            <span>
+                <strong>Vacunaciones</strong>
+                <small>Control sanitario del ganado</small>
+            </span>
+            <span class="flecha">›</span>
+        </a>
+
+        <a href="#" class="acceso-rapido">
+            <span class="acceso-icono naranja">🐮</span>
+            <span>
+                <strong>Nacimientos y crías</strong>
+                <small>Seguimiento reproductivo</small>
+            </span>
+            <span class="flecha">›</span>
+        </a>
+
+    </article>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AgroGestión{% endblock %}</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">AG</div>
+                <div>
+                    <h2>AgroGestión</h2>
+                    <span>Gestión ganadera</span>
+                </div>
+            </div>
+
+            <p class="menu-label">MENÚ PRINCIPAL</p>
+
+            <nav>
+                <a href="{{ url_for('inicio') }}" class="nav-link active">
+                    <span>▦</span> Panel principal
+                </a>
+                <a href="#" class="nav-link">
+                    <span>🐄</span> Ganado
+                </a>
+                <a href="#" class="nav-link">
+                    <span>💉</span> Vacunación
+                </a>
+                <a href="#" class="nav-link">
+                    <span>🐮</span> Nacimientos y crías
+                </a>
+                <a href="#" class="nav-link">
+                    <span>📊</span> Reportes
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Sistema en desarrollo
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">SISTEMA DE GESTIÓN GANADERA</p>
+                    <h1>{% block heading %}Panel principal{% endblock %}</h1>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Administrador</strong>
+                        <span>AgroGestión</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="page-content">
+                {% block content %}{% endblock %}
+            </section>
+
+            <footer class="page-footer">
+                AgroGestión · Control y administración ganadera
+            </footer>
+        </main>
+    </div>
+
+</body>
+</html>
