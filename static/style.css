@@ -491,3 +491,435 @@ header {
         transform: none;
     }
 }
+
+
+/* BOTÓN REGISTRAR ANIMAL */
+.btn-registrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #087f5b, #0b9b68);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 4px 10px rgba(8, 127, 91, 0.20);
+    transition: all 0.25s ease;
+}
+
+.btn-registrar:hover {
+    background: linear-gradient(135deg, #066b4d, #087f5b);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(8, 127, 91, 0.30);
+}
+
+.btn-registrar:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(8, 127, 91, 0.20);
+}
+
+
+/* =====================================
+   INVENTARIO GANADERO - AGROGESTIÓN
+===================================== */
+
+.inventario-panel {
+    padding: 24px;
+}
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+.tabla-ganado {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+    min-width: 850px;
+}
+
+.tabla-ganado thead th {
+    background: #f0f7f3;
+    color: #174b39;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 17px 14px;
+    border-bottom: 2px solid #dcebe3;
+}
+
+.tabla-ganado tbody td {
+    padding: 18px 14px;
+    border-bottom: 1px solid #edf1ee;
+    color: #46564e;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.tabla-ganado tbody tr {
+    transition: background 0.2s ease;
+}
+
+.tabla-ganado tbody tr:hover {
+    background: #f8fcf9;
+}
+
+.codigo-animal {
+    color: #087f5b !important;
+    font-weight: 700;
+}
+
+.nombre-animal {
+    color: #173d30 !important;
+    font-weight: 600;
+}
+
+.estado-animal {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.estado-activo {
+    background: #dcfce7;
+    color: #16713d;
+}
+
+.estado-vendido {
+    background: #fff0d6;
+    color: #a45b08;
+}
+
+.estado-fallecido {
+    background: #fee2e2;
+    color: #b42318;
+}
+
+/* BOTÓN GESTIONAR */
+
+.gestion-animal {
+    position: relative;
+    min-width: 130px;
+}
+
+.btn-gestionar {
+    display: inline-block;
+    padding: 9px 16px;
+    background: #e7f5ed;
+    color: #087f5b;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    transition: all 0.2s ease;
+}
+
+.btn-gestionar::-webkit-details-marker {
+    display: none;
+}
+
+.btn-gestionar:hover {
+    background: #087f5b;
+    color: white;
+}
+
+/* FORMULARIO DE CAMBIO DE ESTADO */
+
+
+.formulario-estado {
+    position: static;
+    width: 270px;
+    max-width: 100%;
+    margin-top: 12px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e1ebe4;
+    border-radius: 13px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+
+.formulario-estado form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.formulario-estado label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #345345;
+    margin-top: 5px;
+}
+
+.formulario-estado input,
+.formulario-estado select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dce7df;
+    border-radius: 7px;
+    font-size: 13px;
+    box-sizing: border-box;
+    background: #fbfdfb;
+}
+
+.formulario-estado input:focus,
+.formulario-estado select:focus {
+    outline: none;
+    border-color: #0b9b68;
+}
+
+.btn-guardar-estado {
+    margin-top: 10px;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: #087f5b;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-guardar-estado:hover {
+    background: #066b4d;
+}
+
+.sin-acciones {
+    color: #89958e;
+    font-size: 12px;
+}
+
+.inventario-vacio {
+    text-align: center;
+    padding: 35px !important;
+    color: #87948b !important;
+}
+
+
+/* =========================================
+   FORMULARIO DE REGISTRO DE ANIMALES
+   AGROGESTIÓN
+========================================= */
+
+.formulario-animal-panel {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(27, 75, 53, 0.07);
+}
+
+.formulario-animal-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.formulario-animal-encabezado h2 {
+    color: #174b39;
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.formulario-animal-encabezado p {
+    color: #7b8b81;
+    font-size: 14px;
+}
+
+.icono-animal {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e7f5ed;
+    border-radius: 16px;
+    font-size: 30px;
+}
+
+.aviso-codigo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 17px;
+    margin-bottom: 28px;
+    background: #eff8f2;
+    border: 1px solid #d9eee0;
+    border-radius: 10px;
+    color: #28734e;
+    font-size: 13px;
+}
+
+.aviso-codigo span {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.formulario-animal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.campo-animal {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.campo-animal label {
+    color: #315443;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.campo-animal label span {
+    color: #dc5555;
+}
+
+.campo-animal input,
+.campo-animal select,
+.campo-animal textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    background: #f8fbf9;
+    border: 1px solid #dce9e0;
+    border-radius: 10px;
+    color: #344d40;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+.campo-animal input:focus,
+.campo-animal select:focus,
+.campo-animal textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #0b9b68;
+    box-shadow: 0 0 0 3px rgba(11, 155, 104, 0.10);
+}
+
+.campo-animal input::placeholder,
+.campo-animal textarea::placeholder {
+    color: #a6b3aa;
+}
+
+.campo-observaciones {
+    grid-column: 1 / -1;
+}
+
+.campo-animal textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.acciones-formulario-animal {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-top: 15px;
+    border-top: 1px solid #edf2ee;
+}
+
+.btn-cancelar-animal,
+.btn-guardar-animal {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 23px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-cancelar-animal {
+    background: #f0f3f1;
+    color: #64736a;
+}
+
+.btn-cancelar-animal:hover {
+    background: #e3e9e5;
+}
+
+.btn-guardar-animal {
+    border: none;
+    background: linear-gradient(135deg, #087f5b, #0b9b68);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(8, 127, 91, 0.18);
+}
+
+.btn-guardar-animal:hover {
+    background: linear-gradient(135deg, #066b4d, #087f5b);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(8, 127, 91, 0.25);
+}
+
+.mensaje-formulario {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    background: #fff5e9;
+    color: #9a5b13;
+    border: 1px solid #f2dfc3;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 650px) {
+
+    .formulario-animal-panel {
+        padding: 20px 16px;
+    }
+
+    .formulario-animal {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .campo-observaciones,
+    .acciones-formulario-animal {
+        grid-column: 1;
+    }
+
+    .formulario-animal-encabezado h2 {
+        font-size: 19px;
+    }
+
+    .icono-animal {
+        width: 48px;
+        height: 48px;
+        font-size: 25px;
+    }
+
+    .acciones-formulario-animal {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .btn-cancelar-animal,
+    .btn-guardar-animal {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

@@ -1,0 +1,111 @@
+
+{% extends "base.html" %}
+
+{% block title %}Registrar animal - AgroGestión{% endblock %}
+
+{% block heading %}Registrar nuevo animal{% endblock %}
+
+{% block content %}
+
+<section class="panel formulario-animal-panel">
+
+    <div class="formulario-animal-encabezado">
+        <div>
+            <h2>Información del animal</h2>
+            <p>Completa los datos para agregar un animal a tu inventario.</p>
+        </div>
+
+        <div class="icono-animal">
+            🐄
+        </div>
+    </div>
+
+    {% if mensaje %}
+        <div class="mensaje-formulario">
+            {{ mensaje }}
+        </div>
+    {% endif %}
+
+    <div class="aviso-codigo">
+        <span>ℹ</span>
+        El código de identificación será generado automáticamente por AgroGestión.
+    </div>
+
+    <form method="POST"
+          action="{{ url_for('nuevo_animal') }}"
+          class="formulario-animal">
+
+        <div class="campo-animal">
+            <label for="nombre">Nombre del animal</label>
+            <input type="text"
+                   id="nombre"
+                   name="nombre"
+                   placeholder="Ej. Lucera">
+        </div>
+
+        <div class="campo-animal">
+            <label for="raza">Raza</label>
+            <input type="text"
+                   id="raza"
+                   name="raza"
+                   placeholder="Ej. Brahman, Cebú">
+        </div>
+
+        <div class="campo-animal">
+            <label for="sexo">Sexo <span>*</span></label>
+            <select id="sexo" name="sexo" required>
+                <option value="">Seleccionar sexo</option>
+                <option value="Macho">Macho</option>
+                <option value="Hembra">Hembra</option>
+            </select>
+        </div>
+
+        <div class="campo-animal">
+            <label for="fecha_nacimiento">Fecha de nacimiento</label>
+            <input type="date"
+                   id="fecha_nacimiento"
+                   name="fecha_nacimiento">
+        </div>
+
+        <div class="campo-animal">
+            <label for="color">Color</label>
+            <input type="text"
+                   id="color"
+                   name="color"
+                   placeholder="Ej. Blanco, negro, rojo">
+        </div>
+
+        <div class="campo-animal">
+            <label for="peso">Peso (kg)</label>
+            <input type="number"
+                   id="peso"
+                   name="peso"
+                   step="0.01"
+                   min="0.01"
+                   placeholder="Ej. 250">
+        </div>
+
+        <div class="campo-animal campo-observaciones">
+            <label for="observaciones">Observaciones</label>
+            <textarea id="observaciones"
+                      name="observaciones"
+                      rows="4"
+                      placeholder="Escribe información adicional del animal..."></textarea>
+        </div>
+
+        <div class="acciones-formulario-animal">
+            <a href="{{ url_for('panel_ganado') }}"
+               class="btn-cancelar-animal">
+                Cancelar
+            </a>
+
+            <button type="submit" class="btn-guardar-animal">
+                Guardar animal
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

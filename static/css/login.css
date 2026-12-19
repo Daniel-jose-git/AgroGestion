@@ -1,0 +1,441 @@
+
+/* =========================================
+   AGROGESTIÓN - INICIO DE SESIÓN Y REGISTRO
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --verde-principal: #315c38;
+    --verde-oscuro: #24472c;
+    --verde-claro: #dcebd8;
+    --blanco: #ffffff;
+    --texto: #29442e;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--texto);
+}
+
+/* Fondo principal */
+
+.login-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 20px;
+    position: relative;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(10, 35, 15, 0.25),
+            rgba(10, 35, 15, 0.08),
+            rgba(10, 35, 15, 0.15)
+        ),
+        url("../img/fondo_login.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Mensaje lateral */
+
+.mensaje-lateral {
+    color: white;
+    max-width: 480px;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+}
+
+.mensaje-lateral h1 {
+    font-size: clamp(38px, 4.5vw, 62px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+}
+
+.subrayado {
+    width: 95px;
+    height: 5px;
+    background: #c7e1a8;
+    border-radius: 10px;
+    margin: 22px 0 30px;
+}
+
+.beneficios {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.beneficios div {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.beneficios div span {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.19);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+/* Panel del formulario */
+
+.panel-login {
+    width: 100%;
+    max-width: 390px;
+    padding: 23px 28px;
+    border-radius: 21px;
+
+    background: rgba(232, 243, 224, 0.91);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    backdrop-filter: blur(13px);
+    -webkit-backdrop-filter: blur(13px);
+
+    box-shadow:
+        0 20px 55px rgba(15, 40, 18, 0.32),
+        inset 0 1px 2px rgba(255, 255, 255, 0.8);
+
+    animation: aparecer 0.7s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Encabezado y logo */
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.logo {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 9px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #477c48, #244d2e);
+    color: white;
+    border-radius: 16px;
+
+    box-shadow: 0 5px 15px rgba(36, 77, 46, 0.3);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.encabezado h2 {
+    font-size: 25px;
+    color: #284c2f;
+    letter-spacing: -1px;
+}
+
+.encabezado h2 span {
+    color: #689b50;
+}
+
+.subtitulo {
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #648064;
+}
+
+/* Título del formulario */
+
+.titulo-formulario {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.titulo-formulario h3 {
+    font-size: 23px;
+    color: #294d30;
+    margin-bottom: 5px;
+}
+
+.titulo-formulario p {
+    font-size: 13px;
+    color: #718373;
+}
+
+/* Pestañas */
+
+.pestanas {
+    display: flex;
+    padding: 4px;
+    gap: 5px;
+    background: rgba(91, 130, 82, 0.12);
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.pestana {
+    flex: 1;
+    padding: 11px 7px;
+    border: none;
+    border-radius: 9px;
+
+    background: transparent;
+    color: #57745a;
+
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.pestana.activa {
+    background: white;
+    color: #315c38;
+    box-shadow: 0 2px 9px rgba(35, 70, 40, 0.12);
+}
+
+/* Campos */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.campo {
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 7px 12px;
+
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid #d2e1ce;
+    border-radius: 11px;
+
+    transition: all 0.25s ease;
+}
+
+.campo:focus-within {
+    border-color: #6b9b61;
+    box-shadow: 0 0 0 3px rgba(91, 145, 76, 0.13);
+}
+
+.campo > span {
+    width: 23px;
+    text-align: center;
+    color: #668b5e;
+    font-size: 18px;
+}
+
+.campo > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.campo label {
+    display: block;
+    color: #527052;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.campo input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #29442e;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.campo input::placeholder {
+    color: #a1b0a0;
+}
+
+.ver-password {
+    border: none;
+    background: transparent;
+    color: #658565;
+    font-size: 17px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* Términos y condiciones */
+
+.terminos {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 3px 0;
+    color: #637763;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.terminos input {
+    margin-top: 2px;
+    accent-color: #477c48;
+}
+
+/* Botón principal */
+
+.btn-principal {
+    width: 100%;
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    border: none;
+    border-radius: 11px;
+
+    background: linear-gradient(135deg, #477c48, #285432);
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    box-shadow: 0 5px 13px rgba(38, 85, 48, 0.24);
+    transition: all 0.25s ease;
+}
+
+.btn-principal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(38, 85, 48, 0.32);
+    background: linear-gradient(135deg, #558c53, #315f3a);
+}
+
+.flecha {
+    font-size: 22px;
+}
+
+/* Pie del formulario */
+
+.pie-formulario {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 12px;
+    color: #728273;
+}
+
+.pie-formulario button {
+    border: none;
+    background: transparent;
+    color: #376a3c;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 4px;
+}
+
+.pie-formulario button:hover {
+    text-decoration: underline;
+}
+
+/* Ocultar formulario */
+
+.oculto {
+    display: none !important;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 850px) {
+    .login-page {
+        justify-content: center;
+        padding: 35px 18px;
+    }
+
+    .mensaje-lateral {
+        display: none;
+    }
+
+    .panel-login {
+        max-width: 455px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-page {
+        padding: 18px 12px;
+    }
+
+    .panel-login {
+        padding: 27px 20px;
+        border-radius: 19px;
+    }
+
+    .encabezado h2 {
+        font-size: 26px;
+    }
+
+    .titulo-formulario h3 {
+        font-size: 21px;
+    }
+
+    .pestana {
+        font-size: 12px;
+    }
+}
+
+
+/* Mensajes del registro */
+
+.mensaje-registro {
+    padding: 11px 14px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.mensaje-registro.exito {
+    background: #d9f0dc;
+    color: #286337;
+    border: 1px solid #a9d5af;
+}
+
+.mensaje-registro.error {
+    background: #fce5e5;
+    color: #a52e2e;
+    border: 1px solid #edbcbc;
+}

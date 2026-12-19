@@ -23,21 +23,69 @@
             <p class="menu-label">MENÚ PRINCIPAL</p>
 
             <nav>
-                <a href="{{ url_for('inicio') }}" class="nav-link active">
-                    <span>▦</span> Panel principal
-                </a>
-                <a href="#" class="nav-link">
-                    <span>🐄</span> Ganado
-                </a>
-                <a href="#" class="nav-link">
-                    <span>💉</span> Vacunación
-                </a>
-                <a href="#" class="nav-link">
-                    <span>🐮</span> Nacimientos y crías
-                </a>
-                <a href="#" class="nav-link">
-                    <span>📊</span> Reportes
-                </a>
+
+                {% if session.get('rol') == 'administrador' %}
+
+                    <!-- MENÚ DEL ADMINISTRADOR -->
+
+                    <a href="{{ url_for('panel_administrador') }}" class="nav-link active">
+                        <span>▦</span> Panel principal
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <span>👥</span> Usuarios
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <span>📋</span> Suscripciones
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <span>💳</span> Pagos y comprobantes
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <span>📦</span> Planes
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <span>📊</span> Reportes generales
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <span>⚙️</span> Configuración
+                    </a>
+
+                {% elif session.get('rol') == 'cliente' %}
+
+                    <!-- MENÚ DEL CLIENTE -->
+
+                    <a href="{{ url_for('panel_cliente') }}" class="nav-link active">
+                        <span>▦</span> Panel principal
+                    </a>
+
+                    <a href="{{ url_for('panel_ganado') }}" class="nav-link">
+                         <span>🐄</span> Ganado
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <span>💉</span> Vacunación
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <span>🐮</span> Nacimientos y crías
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <span>📊</span> Reportes
+                    </a>
+
+                    <a href="{{ url_for('historial_ganado') }}">
+                        <span>Historial de animales</span>
+                    </a>
+
+                {% endif %}
+
             </nav>
 
             <div class="sidebar-footer">
@@ -52,13 +100,27 @@
                     <p class="eyebrow">SISTEMA DE GESTIÓN GANADERA</p>
                     <h1>{% block heading %}Panel principal{% endblock %}</h1>
                 </div>
+
                 <div class="user-profile">
-                    <div class="avatar">A</div>
+                    <div class="avatar">
+                        {{ session.get('nombre', 'U')[0]|upper }}
+                    </div>
                     <div>
-                        <strong>Administrador</strong>
-                        <span>AgroGestión</span>
+                        <strong>{{ session.get('nombre', 'Usuario') }}</strong>
+                        <span>
+                            {% if session.get('rol') == 'administrador' %}
+                                Administrador
+                            {% else %}
+                                Cliente
+                            {% endif %}
+                        </span>
                     </div>
                 </div>
+
+                <a href="{{ url_for('cerrar_sesion') }}"
+   class="nav-link">
+    <span>🚪</span> Cerrar sesión
+</a>
             </header>
 
             <section class="page-content">

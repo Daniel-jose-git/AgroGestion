@@ -1,0 +1,204 @@
+
+{% extends "base.html" %}
+
+{% block title %}Administración | AgroGestión{% endblock %}
+
+{% block content %}
+
+<section class="hero-ganadero">
+    <div class="hero-contenido">
+        <span class="etiqueta-hero">CENTRO DE CONTROL</span>
+        <h1>Bienvenido, administrador</h1>
+        <p>
+            Gestiona los usuarios, supervisa las suscripciones
+            y controla el funcionamiento de AgroGestión.
+        </p>
+    </div>
+</section>
+
+<section class="estadisticas">
+
+    <article class="tarjeta-estadistica tarjeta-verde">
+        <div class="icono-estadistica">👥</div>
+        <div>
+            <p>Usuarios registrados</p>
+           <h2>{{ total_usuarios }}</h2>
+            <span>Clientes y administradores</span>
+        </div>
+    </article>
+
+    <article class="tarjeta-estadistica tarjeta-azul">
+        <div class="icono-estadistica">💳</div>
+        <div>
+            <p>Pagos reportados</p>
+            <h2>0</h2>
+            <span>Pendientes de revisión</span>
+        </div>
+    </article>
+
+    <article class="tarjeta-estadistica tarjeta-naranja">
+        <div class="icono-estadistica">📋</div>
+        <div>
+            <p>Suscripciones activas</p>
+            <h2>0</h2>
+            <span>Clientes con servicio vigente</span>
+        </div>
+    </article>
+
+    <article class="tarjeta-estadistica tarjeta-morada">
+    <div class="icono-estadistica">👥</div>
+    <div>
+        <p>Clientes activos</p>
+        <h2>{{ clientes_activos }}</h2>
+        <span>Cuentas habilitadas en AgroGestión</span>
+    </div>
+</article>
+
+</section>
+
+<section class="paneles-inferiores">
+
+    <article class="panel registros-panel">
+
+        <div class="encabezado-panel">
+            <div>
+                <h2>Gestión de usuarios</h2>
+                <p>Administra los clientes de AgroGestión.</p>
+            </div>
+        </div>
+
+       
+<div style="overflow-x: auto; margin-top: 20px;">
+
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+
+        <thead>
+            <tr>
+                <th style="padding: 12px;">Cliente</th>
+                <th style="padding: 12px;">Cédula</th>
+                <th style="padding: 12px;">Correo</th>
+                <th style="padding: 12px;">Teléfono</th>
+                <th style="padding: 12px;">Estado</th>
+                <th style="padding: 12px;">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for cliente in clientes %}
+            <tr>
+                <td style="padding: 12px;">
+                    {{ cliente.nombre_completo }}
+                </td>
+
+                <td style="padding: 12px;">
+                    {{ cliente.cedula }}
+                </td>
+
+                <td style="padding: 12px;">
+                    {{ cliente.correo }}
+                </td>
+
+                <td style="padding: 12px;">
+                    {{ cliente.telefono or 'No registrado' }}
+                </td>
+
+                <td style="padding: 12px;">
+                    {% if cliente.estado == 'activo' %}
+                        <span style="color: green;">Activo</span>
+                    {% else %}
+                        <span style="color: red;">Suspendido</span>
+                    {% endif %}
+                </td>
+
+
+<td style="padding: 12px;">
+
+    {% if cliente.estado == 'activo' %}
+
+        <form method="POST"
+              action="{{ url_for('actualizar_estado_cliente', usuario_id=cliente.id) }}"
+              onsubmit="return confirm('¿Deseas suspender este cliente?');">
+
+            <input type="hidden" name="estado" value="suspendido">
+
+            <button type="submit">
+                Suspender
+            </button>
+        </form>
+
+    {% else %}
+
+        <form method="POST"
+              action="{{ url_for('actualizar_estado_cliente', usuario_id=cliente.id) }}"
+              onsubmit="return confirm('¿Deseas activar este cliente?');">
+
+            <input type="hidden" name="estado" value="activo">
+
+            <button type="submit">
+                Activar
+            </button>
+        </form>
+
+    {% endif %}
+
+</td>
+
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="5" style="padding: 20px; text-align: center;">
+                    Todavía no hay clientes registrados.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+
+    </article>
+
+    <article class="panel panel-lateral">
+
+        <div class="encabezado-panel">
+            <div>
+                <h2>Administración</h2>
+                <p>Accesos de gestión.</p>
+            </div>
+        </div>
+
+        <a href="#" class="acceso-rapido">
+            <span class="acceso-icono">👥</span>
+            <span>
+                <strong>Usuarios</strong>
+                <small>Consultar clientes registrados</small>
+            </span>
+            <span class="flecha">›</span>
+        </a>
+
+        <a href="#" class="acceso-rapido">
+            <span class="acceso-icono azul">💳</span>
+            <span>
+                <strong>Pagos</strong>
+                <small>Revisar comprobantes</small>
+            </span>
+            <span class="flecha">›</span>
+        </a>
+
+        <a href="#" class="acceso-rapido">
+            <span class="acceso-icono naranja">📋</span>
+            <span>
+                <strong>Planes</strong>
+                <small>Gestionar suscripciones</small>
+            </span>
+            <span class="flecha">›</span>
+        </a>
+
+    </article>
+
+</section>
+
+{% endblock %}

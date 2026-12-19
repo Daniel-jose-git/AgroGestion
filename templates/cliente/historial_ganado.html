@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block title %}Historial de ganado | AgroGestión{% endblock %}
+
+{% block heading %}Historial de animales{% endblock %}
+
+{% block content %}
+
+<section class="panel inventario-panel">
+
+    <div class="encabezado-panel">
+        <div>
+            <h2>Historial ganadero</h2>
+            <p>Consulta los animales vendidos y fallecidos de tu finca.</p>
+        </div>
+
+        <a href="{{ url_for('panel_ganado') }}" class="btn-registrar">
+            Volver al inventario
+        </a>
+    </div>
+
+    <div class="tabla-contenedor">
+
+        <table class="tabla-ganado">
+
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Raza</th>
+                    <th>Sexo</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                    <th>Valor de venta</th>
+                    <th>Observaciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for animal in historial %}
+
+                <tr>
+                    <td class="codigo-animal">{{ animal.codigo }}</td>
+
+                    <td class="nombre-animal">{{ animal.nombre or '-' }}</td>
+
+                    <td>{{ animal.raza or '-' }}</td>
+
+                    <td>{{ animal.sexo }}</td>
+
+                    <td>
+                        {% if animal.estado == 'Vendido' %}
+                            <span class="estado-animal estado-vendido">
+                                Vendido
+                            </span>
+                        {% else %}
+                            <span class="estado-animal estado-fallecido">
+                                Fallecido
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if animal.estado == 'Vendido' %}
+                            {{ animal.fecha_venta or '-' }}
+                        {% else %}
+                            {{ animal.fecha_fallecimiento or '-' }}
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if animal.estado == 'Vendido' and animal.valor_venta is not none %}
+                            ${{ "{:,.2f}".format(animal.valor_venta) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {{ animal.motivo_fallecimiento or '-' }}
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="8" class="inventario-vacio">
+                        Todavía no tienes animales en el historial.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

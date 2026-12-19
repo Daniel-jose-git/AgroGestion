@@ -1,0 +1,196 @@
+
+{% extends "base.html" %}
+
+{% block title %}Mi ganado | AgroGestión{% endblock %}
+
+{% block heading %}Gestión de ganado{% endblock %}
+
+{% block content %}
+
+<section class="panel inventario-panel">
+
+    <div class="encabezado-panel">
+        <div>
+            <h2>Mi inventario ganadero</h2>
+            <p>Consulta y administra los animales registrados en tu finca.</p>
+        </div>
+
+        <a href="{{ url_for('nuevo_animal') }}" class="btn-registrar">
+            + Registrar animal
+        </a>
+    </div>
+
+    <div class="tabla-contenedor">
+
+        <table class="tabla-ganado">
+
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Raza</th>
+                    <th>Sexo</th>
+                    <th>Peso</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for animal in animales %}
+
+                <tr>
+                    <td class="codigo-animal">
+                        {{ animal.codigo }}
+                    </td>
+
+                    <td class="nombre-animal">
+                        {{ animal.nombre or '-' }}
+                    </td>
+
+                    <td>{{ animal.raza or '-' }}</td>
+
+                    <td>{{ animal.sexo }}</td>
+
+                    <td>
+                        {{ animal.peso if animal.peso is not none else '-' }}
+                        {% if animal.peso is not none %} kg{% endif %}
+                    </td>
+
+                    <td>
+                        {% if animal.estado == 'Activo' %}
+                            <span class="estado-animal estado-activo">Activo</span>
+                        {% elif animal.estado == 'Vendido' %}
+                            <span class="estado-animal estado-vendido">Vendido</span>
+                        {% else %}
+                            <span class="estado-animal estado-fallecido">Fallecido</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="acciones-animal">
+
+                        {% if animal.estado == 'Activo' %}
+
+                        <details class="gestion-animal">
+
+                            <summary class="btn-gestionar">
+                                Gestionar
+                            </summary>
+
+                            <div class="formulario-estado">
+
+                                <form method="POST"
+                                      action="{{ url_for('actualizar_estado_animal', animal_id=animal.id) }}"
+                                      onsubmit="return confirm('¿Confirmas que deseas cambiar el estado de este animal?');">
+
+                                    
+<label>Nuevo estado</label>
+
+<select name="estado" class="selector-estado"
+        onchange="mostrarCamposEstado(this)" required>
+    <option value="">Seleccionar</option>
+    <option value="Vendido">Vendido</option>
+    <option value="Fallecido">Fallecido</option>
+</select>
+
+<div class="campos-venta" hidden>
+
+    <label>Fecha de venta</label>
+    <input type="date" name="fecha_evento">
+
+    <label>Valor recibido por la venta</label>
+    <input type="number" name="valor_venta"
+           min="0.01" step="0.01"
+           placeholder="Ej. 3500000">
+
+</div>
+
+<div class="campos-fallecimiento" hidden>
+
+    <label>Fecha del fallecimiento</label>
+    <input type="date" name="fecha_evento_fallecimiento">
+
+    <label>Motivo del fallecimiento</label>
+    <input type="text" name="motivo_fallecimiento"
+           placeholder="Escribe el motivo">
+
+</div>
+
+<button type="submit" class="btn-guardar-estado">
+    Confirmar cambio
+</button>
+
+
+                                </form>
+
+                            </div>
+
+                        </details>
+
+                        {% else %}
+
+                            <span class="sin-acciones">Sin acciones</span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7" class="inventario-vacio">
+                        Todavía no tienes animales registrados.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<script>
+function mostrarCamposEstado(selector) {
+
+    const formulario = selector.closest("form");
+
+    const camposVenta = formulario.querySelector(".campos-venta");
+    const camposFallecimiento = formulario.querySelector(".campos-fallecimiento");
+
+    const fechaVenta = camposVenta.querySelector('[name="fecha_evento"]');
+    const valorVenta = camposVenta.querySelector('[name="valor_venta"]');
+
+    const fechaFallecimiento = camposFallecimiento.querySelector('[name="fecha_evento_fallecimiento"]');
+    const motivoFallecimiento = camposFallecimiento.querySelector('[name="motivo_fallecimiento"]');
+
+    camposVenta.hidden = selector.value !== "Vendido";
+    camposFallecimiento.hidden = selector.value !== "Fallecido";
+
+    fechaVenta.disabled = selector.value !== "Vendido";
+    valorVenta.disabled = selector.value !== "Vendido";
+
+    fechaFallecimiento.disabled = selector.value !== "Fallecido";
+    motivoFallecimiento.disabled = selector.value !== "Fallecido";
+
+    if (selector.value !== "Vendido") {
+        fechaVenta.value = "";
+        valorVenta.value = "";
+    }
+
+    if (selector.value !== "Fallecido") {
+        fechaFallecimiento.value = "";
+        motivoFallecimiento.value = "";
+    }
+}
+</script>
+
+
+{% endblock %}
